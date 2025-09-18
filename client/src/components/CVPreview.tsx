@@ -1,6 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Download, Mail, Phone, MapPin, Globe, Linkedin } from "lucide-react";
 import { CVData } from "@/types/cv";
 import html2canvas from "html2canvas";
@@ -17,7 +16,7 @@ export function CVPreview({ data }: CVPreviewProps) {
 
   const exportToPDF = async () => {
     if (!cvRef.current) return;
-    
+
     setIsExporting(true);
     try {
       const canvas = await html2canvas(cvRef.current, {
@@ -34,11 +33,10 @@ export function CVPreview({ data }: CVPreviewProps) {
         format: "a4",
       });
 
-      const imgWidth = 210; // A4 width in mm
-      const pageHeight = 297; // A4 height in mm
+      const imgWidth = 210;
+      const pageHeight = 297;
       const imgHeight = (canvas.height * imgWidth) / canvas.width;
       let heightLeft = imgHeight;
-
       let position = 0;
 
       pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
@@ -54,7 +52,7 @@ export function CVPreview({ data }: CVPreviewProps) {
       const fileName = data.personalInfo.fullName
         ? `${data.personalInfo.fullName.replace(/\s+/g, "_")}_CV.pdf`
         : "CV.pdf";
-      
+
       pdf.save(fileName);
     } catch (error) {
       console.error("Error generating PDF:", error);
@@ -70,7 +68,7 @@ export function CVPreview({ data }: CVPreviewProps) {
     return date.toLocaleDateString("en-US", { year: "numeric", month: "long" });
   };
 
-  const hasContent = 
+  const hasContent =
     data.personalInfo.fullName ||
     data.experience.length > 0 ||
     data.education.length > 0 ||
@@ -80,7 +78,7 @@ export function CVPreview({ data }: CVPreviewProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold">CV Preview</h2>
+        <h2 className="text-2xl font-bold text-gray-700">CV Preview</h2>
         <Button
           onClick={exportToPDF}
           disabled={isExporting || !hasContent}
@@ -111,10 +109,10 @@ export function CVPreview({ data }: CVPreviewProps) {
                 {/* Header */}
                 {data.personalInfo.fullName && (
                   <div className="text-center border-b-2 border-gray-300 pb-4">
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                    <h1 className="text-3xl font-bold text-gray-800 mb-2">
                       {data.personalInfo.fullName}
                     </h1>
-                    
+
                     <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-600">
                       {data.personalInfo.email && (
                         <div className="flex items-center gap-1">
@@ -153,7 +151,7 @@ export function CVPreview({ data }: CVPreviewProps) {
                 {/* Professional Summary */}
                 {data.personalInfo.summary && (
                   <div>
-                    <h2 className="text-xl font-semibold text-gray-900 mb-2 border-b border-gray-200 pb-1">
+                    <h2 className="text-xl font-semibold text-gray-700 mb-2 border-b border-gray-200 pb-1">
                       Professional Summary
                     </h2>
                     <p className="text-gray-700 leading-relaxed">
@@ -165,14 +163,14 @@ export function CVPreview({ data }: CVPreviewProps) {
                 {/* Work Experience */}
                 {data.experience.length > 0 && (
                   <div>
-                    <h2 className="text-xl font-semibold text-gray-900 mb-3 border-b border-gray-200 pb-1">
+                    <h2 className="text-xl font-semibold text-gray-700 mb-3 border-b border-gray-200 pb-1">
                       Work Experience
                     </h2>
                     <div className="space-y-4">
                       {data.experience.map((exp) => (
-                        <div key={exp.id} className="border-l-2 border-gray-200 pl-4">
+                        <div key={exp.id} className="pl-0">
                           <div className="flex justify-between items-start mb-1">
-                            <h3 className="text-lg font-medium text-gray-900">
+                            <h3 className="text-lg font-medium text-gray-700">
                               {exp.position}
                             </h3>
                             <span className="text-sm text-gray-600">
@@ -194,14 +192,14 @@ export function CVPreview({ data }: CVPreviewProps) {
                 {/* Education */}
                 {data.education.length > 0 && (
                   <div>
-                    <h2 className="text-xl font-semibold text-gray-900 mb-3 border-b border-gray-200 pb-1">
+                    <h2 className="text-xl font-semibold text-gray-700 mb-3 border-b border-gray-200 pb-1">
                       Education
                     </h2>
                     <div className="space-y-3">
                       {data.education.map((edu) => (
-                        <div key={edu.id} className="border-l-2 border-gray-200 pl-4">
+                        <div key={edu.id} className="pl-0">
                           <div className="flex justify-between items-start mb-1">
-                            <h3 className="text-lg font-medium text-gray-900">
+                            <h3 className="text-lg font-medium text-gray-700">
                               {edu.degree} in {edu.field}
                             </h3>
                             <span className="text-sm text-gray-600">
@@ -221,7 +219,7 @@ export function CVPreview({ data }: CVPreviewProps) {
                 {/* Skills */}
                 {data.skills.length > 0 && (
                   <div>
-                    <h2 className="text-xl font-semibold text-gray-900 mb-3 border-b border-gray-200 pb-1">
+                    <h2 className="text-xl font-semibold text-gray-700 mb-3 border-b border-gray-200 pb-1">
                       Skills
                     </h2>
                     <div className="flex flex-wrap gap-2">
@@ -240,14 +238,14 @@ export function CVPreview({ data }: CVPreviewProps) {
                 {/* Projects */}
                 {data.projects.length > 0 && (
                   <div>
-                    <h2 className="text-xl font-semibold text-gray-900 mb-3 border-b border-gray-200 pb-1">
+                    <h2 className="text-xl font-semibold text-gray-700 mb-3 border-b border-gray-200 pb-1">
                       Projects
                     </h2>
                     <div className="space-y-4">
                       {data.projects.map((project) => (
-                        <div key={project.id} className="border-l-2 border-gray-200 pl-4">
+                        <div key={project.id} className="pl-0">
                           <div className="flex justify-between items-start mb-1">
-                            <h3 className="text-lg font-medium text-gray-900">
+                            <h3 className="text-lg font-medium text-gray-700">
                               {project.name}
                               {project.link && (
                                 <span className="text-sm text-blue-600 ml-2">
